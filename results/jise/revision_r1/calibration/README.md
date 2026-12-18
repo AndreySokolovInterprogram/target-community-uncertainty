@@ -15,14 +15,22 @@ Across all 5 outer folds (`n_va_old = 929` per fold, `4,645` total per model; bo
 - **Test-fold examples appearing in neighbor prompts:** `5` (fold 0), `8` (fold 1), `6` (fold 2), `10` (fold 3), `11` (fold 4) — `40` occurrences total (`40` unique per-fold test examples across folds).
 - **Clean validation size for the fixed scheme:** `4,641` per model (`927, 929, 929, 929, 927` across folds 0–4; 2 prompt examples fall in the inner validation split of fold 0 and 2 in fold 4 and are excluded). Zero `dup_group` overlap exists between `shots_idx` and either test fold `k` or `va_clean`.
 
-## 3. Baseline & Original-Scheme Metrics (Reproduced from Saved Predictions)
+## 3. Completed four-shot calibration
 
-`before` and `after_old` reproduce `results/jise/groups/stats/llm_temperature.csv` to machine precision (`max_diff < 1e-16`). `after_fixed` is `pending_gpu` until `--mode run` is executed on a GPU host with Ollama.
+Both models completed all five folds. The [fold results](calibration_by_fold.csv) include 4,641 valid validation probabilities per model and no invalid responses. The [summary](calibration_summary.csv) reports unweighted means ± sample SD across folds. Original scaling is retained only for comparison.
 
-| Model | ECE before | NLL before | T (old) | ECE after (old) | NLL after (old) | Fixed status |
-|---|---:|---:|---:|---:|---:|---|
-| `qwen2.5-7b-instruct_4shot` | 0.0481 ± 0.0131 | 0.4092 ± 0.0990 | 2.9193 ± 0.2375 | 0.0431 ± 0.0481 | 0.2256 ± 0.0345 | `pending_gpu` (0/5) |
-| `qwen3-8b_4shot` | 0.0588 ± 0.0126 | 0.6159 ± 0.1402 | 4.9479 ± 0.3000 | 0.0218 ± 0.0109 | 0.1939 ± 0.0282 | `pending_gpu` (0/5) |
+| Model | Metric | Unscaled | Original | Fixed demonstrations |
+|---|---|---:|---:|---:|
+| Qwen2.5-7B | ECE | 0.0481 ± 0.0131 | 0.0431 ± 0.0481 | 0.0178 ± 0.0085 |
+| Qwen2.5-7B | NLL | 0.4092 ± 0.0990 | 0.2256 ± 0.0345 | 0.2072 ± 0.0194 |
+| Qwen2.5-7B | T | 1 | 2.9193 ± 0.2375 | 2.9628 ± 0.8281 |
+| Qwen3-8B | ECE | 0.0588 ± 0.0126 | 0.0218 ± 0.0109 | 0.0135 ± 0.0044 |
+| Qwen3-8B | NLL | 0.6159 ± 0.1402 | 0.1939 ± 0.0282 | 0.1901 ± 0.0314 |
+| Qwen3-8B | T | 1 | 4.9479 ± 0.3000 | 4.9697 ± 0.7361 |
+
+For Qwen2.5, fold 0 accounted for **82.9%** of the net ECE reduction **relative to original scaling**: (0.128649 − 0.023978) divided by the sum of the five original-minus-fixed differences. Across folds 1–4 the mean changed from 0.02168 to 0.01628; fold 3 worsened slightly. This concentration does not describe the comparison with unscaled probabilities: fold 0 started at 0.02561 before scaling.
+
+In the [fold-0 check](sanity_check_f0.json), all 100 hard decisions per model matched. Probabilities were not identical: mean absolute differences were 0.00555 and 0.00290 (maxima 0.07842 and 0.09747) for Qwen2.5 and Qwen3 respectively. The test scores use the saved predictions, not the check responses.
 
 ## 4. Leakage-Free Procedure
 
@@ -35,20 +43,20 @@ For each model and outer fold `k`:
 
 ## 5. Commands
 
-Run from the repository root (`PYTHONPATH=src .venv/bin/python`):
+Run from the repository root. Use a separate output directory for reproduction: an audit without private checkpoints would otherwise overwrite the completed estimates with empty fixed columns.
 
 ```bash
 # 1. CPU-only overlap audit + baseline/old tables (no Ollama required)
-PYTHONPATH=src .venv/bin/python -m jise.revision_r1_llm_calibration --mode audit
+PYTHONPATH=src .venv/bin/python -m jise.revision_r1_llm_calibration --mode audit --out-dir _context/calibration_replay
 
 # 2. Offline end-to-end self-test with synthetic responses and checkpoint resume (temp dir only)
 PYTHONPATH=src .venv/bin/python -m jise.revision_r1_llm_calibration --mode self-test
 
 # 3. GPU host: 100-example fold-0 sanity check against saved test predictions before full run
-PYTHONPATH=src .venv/bin/python -m jise.revision_r1_llm_calibration --mode check --check-limit 100
+PYTHONPATH=src .venv/bin/python -m jise.revision_r1_llm_calibration --mode check --check-limit 100 --out-dir _context/calibration_replay
 
 # 4. GPU host: full resumable leakage-free calibration (writes checkpoints + updates CSVs per fold)
-PYTHONPATH=src .venv/bin/python -m jise.revision_r1_llm_calibration --mode run
+PYTHONPATH=src .venv/bin/python -m jise.revision_r1_llm_calibration --mode run --out-dir _context/calibration_replay
 ```
 
 Optional flags: `--url http://localhost:11434/api/chat`, `--models qwen2.5:7b-instruct,qwen3:8b`, `--folds 0,1`, `--overwrite`.

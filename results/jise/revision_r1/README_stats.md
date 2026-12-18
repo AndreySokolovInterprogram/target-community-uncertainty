@@ -45,7 +45,7 @@ For each of 2,000 replicates per pair, sample 11,485 duplicate-group IDs with re
 
 ## R2 §4.4 — Reliability diagram
 
-`paper_figures.py` used ten equal-width bins and a minimum count of 20. Binary maximum confidence starts at 0.5, explaining the short curves. The replacement [PDF](reliability/fig_reliability_15bins.pdf) and [PNG](reliability/fig_reliability_15bins.png) use the 15 ECE bins on [0,1], omit only empty bins and encode count by marker size. [Bins](reliability/reliability_bins_15.csv) reproduce pooled ECE, not a mean of fold ECEs. The post-scaling Qwen3 curve represents the original protocol only; regenerate it after the corrected calibration is available.
+`paper_figures.py` used ten equal-width bins and a minimum count of 20. Binary maximum confidence starts at 0.5, explaining the short curves. The replacement [PDF](reliability/fig_reliability_15bins.pdf) and [PNG](reliability/fig_reliability_15bins.png) use the 15 ECE bins on [0,1], omit only empty bins and encode count by marker size. Qwen3-8B uses the five corrected `T_fixed` values from [calibration_by_fold.csv](calibration/calibration_by_fold.csv). The [bins](reliability/reliability_bins_15.csv) yield pooled ECE 0.00697 after scaling. This differs from the mean fold ECE of 0.01346 because the diagram pools predictions before computing absolute calibration gaps.
 
 ## R1 §2 — Resource costs
 
@@ -57,15 +57,15 @@ For each of 2,000 replicates per pair, sample 11,485 duplicate-group IDs with re
 
 ## R2 §4.1 — Four-shot calibration
 
-`llm_ollama.py` disables thinking and samples four examples per class outside the test fold. The issue affects temperature selection, not the original test prompts. For each model, [the audit](calibration/overlap_audit_by_fold.csv) found test examples in 20/20 outer/neighbor prompt pairs (40 occurrences), affecting all 4,645 validation scores. The corrected procedure uses the eight saved examples in their original order for the target fold, removing four overlapping validation rows across folds per model. It needs 4,641 fresh scores per model and reuses the saved test predictions.
+`llm_ollama.py` disables thinking and samples four examples per class outside the test fold. The issue affects temperature selection, not the original test prompts. For each model, [the audit](calibration/overlap_audit_by_fold.csv) found test examples in 20/20 outer/neighbor prompt pairs (40 occurrences), affecting all 4,645 validation scores. The completed run used the eight saved examples in their original order for the target fold, removed four overlapping validation rows across folds per model and obtained 4,641 fresh scores per model. Each fitted temperature was applied to the saved test predictions from the corresponding fold.
 
-[Fold means and sample SD](calibration/calibration_summary.csv): mean ECE / NLL before → original scaling: Qwen2.5 0.0481 / 0.4092 → 0.0431 / 0.2256; Qwen3 0.0588 / 0.6159 → 0.0218 / 0.1939. These are **not** corrected estimates. Fixed columns remain empty pending the [GPU check and resumable run](calibration/README.md); offline tests use synthetic responses only.
+[Fold means and sample SD](calibration/calibration_summary.csv): mean ECE / NLL before → original scaling → corrected scaling: Qwen2.5 0.0481 / 0.4092 → 0.0431 / 0.2256 → **0.0178 / 0.2072**; Qwen3 0.0588 / 0.6159 → 0.0218 / 0.1939 → **0.0135 / 0.1901**. For Qwen2.5, fold 0 (0.12865 → 0.02398) accounted for 82.9% of the net ECE reduction from original to corrected scaling, not from the unscaled baseline. See [calibration details](calibration/README.md) for the repeatability check and variability across folds.
 
 ```bash
 python -m jise.revision_r1_manual
 python -m jise.revision_r1_reliability
 python -m jise.revision_r1_cost
 python -m jise.revision_r1_kappa --self-test
-python -m jise.revision_r1_llm_calibration --mode audit
+python -m jise.revision_r1_llm_calibration --mode audit --out-dir _context/calibration_replay
 python -m jise.revision_r1_llm_calibration --mode self-test
 ```
