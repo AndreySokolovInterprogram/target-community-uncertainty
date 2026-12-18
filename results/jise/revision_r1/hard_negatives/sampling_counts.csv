@@ -1,4 +1,7 @@
-category,keyword_matches,open_active_russian_description_30,outside_training,unique_exclusive,sampled,seed
-A,6513,6086,5991,5653,80,2026
-B,2412,2399,2252,2210,80,2026
-C,2175,2167,2066,1626,80,2026
+version,category,title_matches,keyword_matches,open_active_russian_description_30,outside_training,unique_exclusive,sampled,seed,clearly_off_topic_titles,status,reason
+v1,A,,6513,6086,5991,5653,80,2026,,discarded_before_annotation,Incidental description matches included unrelated communities
+v1,B,,2412,2399,2252,2210,80,2026,,discarded_before_annotation,Incidental description matches included unrelated communities
+v1,C,,2175,2167,2066,1626,80,2026,,discarded_before_annotation,Incidental description matches included unrelated communities
+v2,A,4477,4477,3926,3879,3801,100,2027,16,withheld_before_annotation,Overall off-topic title share exceeded 10 percent
+v2,B,3306,3306,3045,3015,3010,80,2027,6,withheld_before_annotation,Overall off-topic title share exceeded 10 percent
+v2,C,1443,379,377,370,217,60,2027,16,withheld_before_annotation,Overall off-topic title share exceeded 10 percent
