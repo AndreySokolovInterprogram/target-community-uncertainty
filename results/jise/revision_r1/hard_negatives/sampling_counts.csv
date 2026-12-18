@@ -5,3 +5,6 @@ v1,C,,2175,2167,2066,1626,80,2026,,discarded_before_annotation,Incidental descri
 v2,A,4477,4477,3926,3879,3801,100,2027,16,withheld_before_annotation,Overall off-topic title share exceeded 10 percent
 v2,B,3306,3306,3045,3015,3010,80,2027,6,withheld_before_annotation,Overall off-topic title share exceeded 10 percent
 v2,C,1443,379,377,370,217,60,2027,16,withheld_before_annotation,Overall off-topic title share exceeded 10 percent
+v3,A,4477,2743,2489,2446,2373,100,2028,2,final_for_annotation,No manual replacements
+v3,B,3256,2755,2524,2496,2495,104,2028,1,final_for_annotation,Includes 24 additional random draws to cover the C shortfall
+v3,C,1443,45,43,36,36,36,2028,1,final_for_annotation,All eligible unique candidates included
