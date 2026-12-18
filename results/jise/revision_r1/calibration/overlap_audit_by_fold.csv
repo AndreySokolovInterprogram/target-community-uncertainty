@@ -1,0 +1,11 @@
+model,test_fold,n_test,n_va_old,n_shots_in_va_excluded,n_va_clean,neighbor_prompts_total,neighbor_prompts_with_test_example,val_items_with_leaked_prompt,val_items_leaked_frac,test_shot_occurrences_in_neighbor_prompts,unique_test_examples_in_neighbor_prompts,leaked_shots_by_source_fold
+qwen2.5-7b-instruct_4shot,0,2323,929,2,927,4,4,929,1.0,5,5,f1:1;f2:2;f3:1;f4:1
+qwen2.5-7b-instruct_4shot,1,2323,929,0,929,4,4,929,1.0,8,8,f0:1;f2:1;f3:3;f4:3
+qwen2.5-7b-instruct_4shot,2,2322,929,0,929,4,4,929,1.0,6,6,f0:2;f1:2;f3:1;f4:1
+qwen2.5-7b-instruct_4shot,3,2322,929,0,929,4,4,929,1.0,10,10,f0:2;f1:2;f2:3;f4:3
+qwen2.5-7b-instruct_4shot,4,2322,929,2,927,4,4,929,1.0,11,11,f0:3;f1:3;f2:2;f3:3
+qwen3-8b_4shot,0,2323,929,2,927,4,4,929,1.0,5,5,f1:1;f2:2;f3:1;f4:1
+qwen3-8b_4shot,1,2323,929,0,929,4,4,929,1.0,8,8,f0:1;f2:1;f3:3;f4:3
+qwen3-8b_4shot,2,2322,929,0,929,4,4,929,1.0,6,6,f0:2;f1:2;f3:1;f4:1
+qwen3-8b_4shot,3,2322,929,0,929,4,4,929,1.0,10,10,f0:2;f1:2;f2:3;f4:3
+qwen3-8b_4shot,4,2322,929,2,927,4,4,929,1.0,11,11,f0:3;f1:3;f2:2;f3:3
