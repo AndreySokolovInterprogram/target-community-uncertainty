@@ -11,9 +11,8 @@ from textwrap import wrap
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
 
-from jise.common import N_FOLDS, RAW, RES, SPLIT_SEED, inner_val_split, load_groups, save_json, sha256
+from jise.common import N_FOLDS, PROC, RAW, RES, SPLIT_SEED, inner_val_split, load_groups, save_json, sha256
 from jise.embed import MODELS
 from jise.query_terms import NEG_STEMS, POS_STEMS, TOKEN, is_query_token
 from jise.tfidf_lr import C_GRID, lr, tfidf_features
@@ -156,8 +155,10 @@ def write_manual_sample(groups, candidates, path):
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.worksheet.datavalidation import DataValidation
 
-    _, indices = train_test_split(np.arange(len(groups)), test_size=100, random_state=SPLIT_SEED,
-                                  stratify=groups['label'])
+    rng = np.random.default_rng(SPLIT_SEED)
+    strata = [rng.choice(np.flatnonzero(groups['label'].to_numpy() == label), 50, replace=False)
+              for label in CLASSES]
+    indices = rng.permutation(np.concatenate(strata))
     book = Workbook()
     book.properties.creator = 'Kate-PSU'
     sheet = book.active
@@ -271,7 +272,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     strict, candidates = zip(*(audit_text(text) for text in groups['text']))
     write_counts(groups['label'].to_numpy(), candidates, out)
-    workbook = out / 'masking_manual_sample.xlsx'
+    PROC.mkdir(parents=True, exist_ok=True)
+    workbook = PROC / 'masking_manual_sample.xlsx'
     if not workbook.exists():
         write_manual_sample(groups, candidates, workbook)
     if not args.audit_only:
