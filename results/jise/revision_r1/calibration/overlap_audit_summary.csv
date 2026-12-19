@@ -1,0 +1,3 @@
+model,n_folds,total_va_old,total_shots_in_va_excluded,total_va_clean,total_neighbor_prompts,total_neighbor_prompts_with_test_example,total_val_items_with_leaked_prompt,overall_val_items_leaked_frac,total_test_shot_occurrences,sum_unique_test_examples_across_folds
+qwen2.5-7b-instruct_4shot,5,4645,4,4641,20,20,4645,1.0,40,40
+qwen3-8b_4shot,5,4645,4,4641,20,20,4645,1.0,40,40

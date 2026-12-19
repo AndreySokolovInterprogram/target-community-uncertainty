@@ -1,0 +1,98 @@
+{
+  "time_utc": "2026-12-18T14:17:41Z",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu_count": 10,
+  "cuda_visible_devices": null,
+  "cpu": "Genuine Intel(R) CPU 0000 @ 2.60GHz",
+  "numpy": "2.1.3",
+  "pandas": "3.0.6",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.18.1",
+  "git_commit": "f4a7d00",
+  "text": "title_desc_masked",
+  "logs_dir": "_context/logs",
+  "tfidf_params_per_fold": [
+    215366,
+    215324,
+    214564,
+    214147,
+    214457
+  ],
+  "cnn_params_single": 3335136,
+  "cnn_vocabs": [
+    57317,
+    57384,
+    56690,
+    56825,
+    56859
+  ],
+  "e5_embed_cpu": {
+    "n_rows": 11612,
+    "dim": 768,
+    "sec": 759,
+    "source": "_context/logs/masked_stage.log"
+  },
+  "qwen25_4shot": {
+    "tag": "qwen2.5-7b-instruct_4shot",
+    "fold_n": [
+      2323,
+      2323,
+      2322,
+      2322,
+      2322
+    ],
+    "cum_sec": [
+      220,
+      442,
+      680,
+      924,
+      1153
+    ],
+    "fold_sec": [
+      220,
+      222,
+      238,
+      244,
+      229
+    ],
+    "total_n": 11612,
+    "total_sec": 1153,
+    "sec_per_1k_overall": 99.29383396486394,
+    "sec_per_1k_fold_mean": 99.29455028414874,
+    "sec_per_1k_fold_std": 4.448890458741459,
+    "vram_mib": 5698,
+    "source": "_context/logs/gpu_stage.log"
+  },
+  "qwen3_4shot": {
+    "tag": "qwen3-8b_4shot",
+    "fold_n": [
+      2323,
+      2323,
+      2322,
+      2322,
+      2322
+    ],
+    "cum_sec": [
+      242,
+      488,
+      752,
+      1012,
+      1262
+    ],
+    "fold_sec": [
+      242,
+      246,
+      264,
+      260,
+      250
+    ],
+    "total_n": 11612,
+    "total_sec": 1262,
+    "sec_per_1k_overall": 108.68067516362383,
+    "sec_per_1k_fold_mean": 108.6813029129,
+    "sec_per_1k_fold_std": 4.032716598789248,
+    "vram_mib": 6842,
+    "source": "_context/logs/gpu_stage.log"
+  }
+}
