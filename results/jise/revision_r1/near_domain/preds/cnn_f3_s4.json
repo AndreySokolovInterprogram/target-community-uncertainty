@@ -1,0 +1,9 @@
+{
+ "model": "cnn",
+ "fold": 3,
+ "seed": 4,
+ "test_acc": 0.9616709732988803,
+ "published_test_acc": 0.9616709732988803,
+ "test_answers_equal": 1.0,
+ "sec": 166.53930068016052
+}

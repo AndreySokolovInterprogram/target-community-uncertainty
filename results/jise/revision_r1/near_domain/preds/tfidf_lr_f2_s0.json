@@ -1,0 +1,9 @@
+{
+ "model": "tfidf_lr",
+ "fold": 2,
+ "seed": 0,
+ "test_acc": 0.9629629629629629,
+ "published_test_acc": 0.9629629629629629,
+ "test_answers_equal": 1.0,
+ "sec": 26.886834621429443
+}

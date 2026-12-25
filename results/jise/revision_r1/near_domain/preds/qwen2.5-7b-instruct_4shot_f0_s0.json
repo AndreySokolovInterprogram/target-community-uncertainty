@@ -1,0 +1,9 @@
+{
+ "model": "qwen2.5-7b-instruct_4shot",
+ "fold": 0,
+ "control_equal": 1.0,
+ "n_control": 50,
+ "no_prob": 0,
+ "invalid": 0,
+ "sec": 46.94405770301819
+}

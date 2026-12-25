@@ -1,0 +1,9 @@
+{
+ "model": "ft_e5base",
+ "fold": 3,
+ "seed": 2,
+ "test_acc": 0.9771748492678726,
+ "published_test_acc": 0.9758828596037898,
+ "test_answers_equal": 0.9935400516795866,
+ "sec": 367.6421685218811
+}
