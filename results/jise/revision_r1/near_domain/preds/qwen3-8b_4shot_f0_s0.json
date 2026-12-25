@@ -1,0 +1,9 @@
+{
+ "model": "qwen3-8b_4shot",
+ "fold": 0,
+ "control_equal": 1.0,
+ "n_control": 50,
+ "no_prob": 0,
+ "invalid": 0,
+ "sec": 46.11702084541321
+}
