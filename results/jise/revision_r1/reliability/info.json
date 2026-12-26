@@ -1,0 +1,63 @@
+{
+  "time_utc": "2026-12-18T16:15:25Z",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu_count": 10,
+  "cuda_visible_devices": null,
+  "cpu": "Genuine Intel(R) CPU 0000 @ 2.60GHz",
+  "numpy": "2.1.3",
+  "pandas": "3.0.6",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.18.1",
+  "git_commit": "28b2109",
+  "n_bins": 15,
+  "empty_bins_omitted": true,
+  "min_bin_filter": null,
+  "n_total": 11612,
+  "models": [
+    "e5-base, fine-tuned (ensemble of 5)",
+    "e5-base, frozen + LR",
+    "CNN (ensemble of 5)",
+    "Qwen3-8B, 4-shot"
+  ],
+  "ece_bin_sum_verified": true,
+  "llm_calibration_source": "results/jise/revision_r1/calibration/calibration_by_fold.csv",
+  "llm_calibration_verified": true,
+  "qwen3_8b_4shot_fixed_by_fold": [
+    {
+      "fold": 0,
+      "n_test": 2323,
+      "T_fixed": 4.131803927275948,
+      "ece_before": 0.042873600560590336,
+      "ece_after_fixed": 0.015796412798039557
+    },
+    {
+      "fold": 1,
+      "n_test": 2323,
+      "T_fixed": 5.111816433241262,
+      "ece_before": 0.07047817553150355,
+      "ece_after_fixed": 0.01156569256767716
+    },
+    {
+      "fold": 2,
+      "n_test": 2322,
+      "T_fixed": 6.062456033241463,
+      "ece_before": 0.059559313794342435,
+      "ece_after_fixed": 0.009554162120414718
+    },
+    {
+      "fold": 3,
+      "n_test": 2322,
+      "T_fixed": 5.064707403443117,
+      "ece_before": 0.04951709189736791,
+      "ece_after_fixed": 0.010312949756170264
+    },
+    {
+      "fold": 4,
+      "n_test": 2322,
+      "T_fixed": 4.477581798141372,
+      "ece_before": 0.07153409470040088,
+      "ece_after_fixed": 0.020084794888193643
+    }
+  ]
+}
