@@ -1,0 +1,9 @@
+{
+  "text": "title_desc_masked",
+  "dataset_sha256": "2a41096a9cee144e9c28d01cef796ab7030ba65332cbdc848d5a26d58fba2f7a",
+  "split_seed": 2026,
+  "sample_seed": 2026,
+  "classifier_seed": 0,
+  "encoder_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+  "device": "mps"
+}
